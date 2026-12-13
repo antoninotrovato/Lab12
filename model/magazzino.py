@@ -1,0 +1,18 @@
+from dataclasses import dataclass
+@dataclass
+class Magazzino:
+    id: int
+    nome: str
+    citta: int
+    superficie: int
+    capienza: int
+    attivo: int
+
+    def __hash__(self):
+        return hash(self.id)
+
+    def __eq__(self, other):
+        return isinstance(other, Magazzino) and self.id == other.id
+
+    def __str__(self):
+        return f"{self.nome} - {self.citta}"

@@ -1,5 +1,6 @@
 import flet as ft
 from UI.view import View
+from model import magazzino
 from model.model import Model
 
 
@@ -60,4 +61,18 @@ class Controller:
 
     """Implementare la parte di ricerca del cammino minimo"""
     # TODO
-
+    def handle_cammino_minimo(self, e):
+        soglia = float(self._view.txt_soglia.value)
+        cammino_min = self._model.ricerca_cammino_minimo(soglia)
+        self._view.lista_visualizzazione_3.controls.clear()
+        if not cammino_min:
+            self._view.lista_visualizzazione_3.controls.append(
+                ft.Text("Nessun cammino minimo trovato con i vincoli richiesti.")
+            )
+        else:
+            self._view.lista_visualizzazione_3.controls.append(ft.Text(f"Cammino minimo:"))
+            for i in range(len(cammino_min) - 1):
+                m1 = cammino_min[i]
+                m2 = cammino_min[i + 1]
+                peso = self._model.G[m1][m2]["weight"]
+                self._view.lista_visualizzazione_3.controls.append(ft.Text(f"[{m1.id}] {m1.nome} ({m1.citta}) --> [{m2.id}] {m2.nome} ({m2.citta}) [peso: {peso:.2f}]"))
